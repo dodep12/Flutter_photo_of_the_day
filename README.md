@@ -1,17 +1,52 @@
-# photo_of_the_day_kovalev
+# Фото дня
 
-A new Flutter project.
+Приложение на Flutter, которое загружает случайные фотографии собак и пейзажей. Демонстрирует асинхронную работу с Future, async/await и пакетом http.
 
-## Getting Started
+## Информация об авторе
 
-This project is a starting point for a Flutter application.
+- Имя: Ковалев Никита
+- Группа: ИСП-243
 
-A few resources to get you started if this is your first Flutter project:
+## Стек и версии
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter: 3.х.х
+- Dart: 3.х.х
+- Платформа: Web (Chrome)
+- Пакет: http ^1.6.0
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Скриншоты приложения
+
+![Скриншот 1](img/step1_Kovalev.png)
+![Скриншот 2](img/step2_Kovalev.png)
+
+## 5. Как запустить
+
+1. `git clone <url>`
+2. `cd photo_of_the_day`
+3. `flutter pub get`
+4. `flutter run -d chrome`
+
+## 6. Что изучили
+
+- Как работает асинхронность в Dart: `Future<T>`, `async`, `await`.
+- Чем отличается синхронный код от асинхронного и почему нельзя блокировать UI.
+- Как выполнять HTTP-запросы пакетом `http` и парсить JSON через `jsonDecode`.
+- Как управлять состоянием экрана во Flutter через `setState` (загрузка / фото / ошибка).
+- Как подключать локальные картинки через `assets` в `pubspec.yaml` и `Image.asset`.
+
+## 7. Ответы на вопросы
+
+**1. Что такое `Future<T>`? Чем отличается от обычного возвращаемого значения?**  
+`Future<T>` — это объект-обещание вернуть значение типа `T` в будущем. Обычное возвращаемое значение доступно сразу, а `Future` — только после завершения асинхронной операции (например, ответа сервера). Пока результат не готов, программа продолжает работать.
+
+**2. Что делает `await`? Блокирует ли он весь поток выполнения?**  
+`await` приостанавливает выполнение **только текущей функции** до завершения `Future`. Весь поток при этом **не блокируется**: другие части приложения (UI, анимации, обработка событий) продолжают работать. Именно поэтому во время загрузки фото пользователь видит крутилку и может взаимодействовать с интерфейсом.
+
+**3. Зачем `setState()` вызывается дважды в `_fetchPhoto()`?**  
+Первый `setState()` — перед запросом: включает индикатор загрузки (`_isLoading = true`) и сбрасывает предыдущий результат (`_imageUrl` и `_errorMessage`). Второй `setState()` — после завершения: выключает загрузку (`_isLoading = false`), чтобы Flutter перестроил дерево и показал уже картинку или сообщение об ошибке.
+
+**4. Почему кнопке передаётся `_fetchPhoto` без скобок, а не `_fetchPhoto()`?**  
+Без скобок передаётся **ссылка на функцию** — она вызовется только при нажатии кнопки. Со скобками `_fetchPhoto()` функция выполнилась бы **сразу при построении виджета**, ещё до нажатия, и при каждом `build()` — это неверно.
+
+**5. Чем `Image.network()` отличается от `Image.asset()`?**  
+`Image.network()` загружает изображение по URL из интернета и сам управляет загрузкой. `Image.asset()` берёт картинку из локальной папки проекта (например, `assets/images/`), которая должна быть прописана в `pubspec.yaml`. В Шаге 9 мы заменили `network` на `asset`, чтобы приложение работало без интернета.
